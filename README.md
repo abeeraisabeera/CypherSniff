@@ -1,23 +1,39 @@
-# CypherSniff
+<div align="center">
 
-A lightweight **network intrusion detection system (IDS)** built in Python. CypherSniff captures live network traffic (or replays PCAP files), parses packets with Scapy, aggregates traffic statistics, and raises rule-based alerts for suspicious activity — all visualized in a real-time Streamlit dashboard.
+# 🛡️ CypherSniff Lightweight Network IDS in Python
 
-> **Educational / portfolio project.** Only capture traffic on networks you own or have explicit permission to monitor.
+### Sniff. Analyze. Alert. All in real time, all in your browser.
 
-## Features
+**Capture live traffic or replay PCAPs, parse packets with Scapy, and catch DDoS floods, port scans, and bandwidth abuse — visualized on a live Streamlit dashboard.**
 
-- **Live packet capture** via Scapy (`sniff`)
-- **Offline PCAP replay** — demo without admin privileges
-- **Protocol parsing** — TCP, UDP, ICMP
-- **Traffic analytics** — top talkers, protocol breakdown, hourly trends
-- **Rule-based alerts**
-  - High bandwidth usage
-  - DDoS (packet flood per source/hour)
-  - Port scan detection (unique destination ports)
-- **Streamlit dashboard** — metrics, charts, alert log, configurable thresholds
-- **CLI mode** — headless capture with summary output
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Scapy](https://img.shields.io/badge/Packets-Scapy-0052CC?style=for-the-badge)](https://scapy.net/)
+[![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+[![Tests](https://img.shields.io/badge/Tests-pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
 
-## Architecture
+[**🚀 Quick Start**](#-quick-start) • [**🧩 Features**](#-features) • [**🏗️ Architecture**](#️-architecture) • [**📊 Dashboard**](#-dashboard) • [**🚨 Alert Rules**](#-alert-rules) • [**🧪 Sample Data**](#-sample-data)
+
+> ⚠️ **Educational / portfolio project.** Only capture traffic on networks you own or have explicit permission to monitor.
+
+</div>
+
+---
+
+## 🧩 Features
+
+| | |
+|---|---|
+| 📡 **Live packet capture** | Real-time sniffing via Scapy — TCP, UDP, ICMP |
+| 📼 **Offline PCAP replay** | Full analysis from a `.pcap` file — no admin privileges needed |
+| 📊 **Traffic analytics** | Top talkers, protocol breakdown, hourly trends |
+| 🚨 **Rule-based alerts** | High bandwidth, DDoS floods, port scans — all threshold-driven |
+| 🖥️ **Live dashboard** | Streamlit UI with KPIs, charts, and a real-time alert log |
+| ⌨️ **Headless CLI mode** | Run captures and get a summary straight in the terminal |
+
+---
+
+## 🏗️ Architecture
 
 ```
 Network / PCAP
@@ -38,14 +54,16 @@ Network / PCAP
   CLI summary  or  Streamlit dashboard
 ```
 
-## Quick Start
+---
+
+## 🚀 Quick Start
 
 ### Prerequisites
 
-- Python 3.10+
-- **Windows:** [Npcap](https://nmap.org/npcap/) (for live capture)
-- **Linux/macOS:** libpcap
-- Administrator / root privileges for live capture
+- 🐍 Python 3.10+
+- 🪟 **Windows:** [Npcap](https://nmap.org/npcap/) for live capture
+- 🐧 **Linux/macOS:** libpcap
+- 🔑 Administrator / root privileges for live capture
 
 ### Installation
 
@@ -63,15 +81,15 @@ source .venv/bin/activate
 pip install -r requirements-dev.txt
 ```
 
-### Run the Dashboard
+### 🖥️ Run the Dashboard
 
 ```bash
 streamlit run dashboard.py
 ```
 
-Open **PCAP Upload** mode and upload a `.pcap` file to analyze traffic without live capture privileges.
+Open **PCAP Upload** mode and drop in a `.pcap` file to analyze traffic without live capture privileges.
 
-### Run from CLI
+### ⌨️ Run from CLI
 
 ```bash
 # Live capture (100 packets)
@@ -87,13 +105,15 @@ python main.py --pcap sample.pcap
 python main.py -v --count 200
 ```
 
-### Run Tests
+### ✅ Run Tests
 
 ```bash
 pytest tests/ -v
 ```
 
-## Project Structure
+---
+
+## 📁 Project Structure
 
 ```
 CypherSniff/
@@ -110,15 +130,17 @@ CypherSniff/
 └── README.md
 ```
 
-## Sample Data
+---
 
-A ready-made demo capture is included:
+## 🧪 Sample Data
+
+A ready-made demo capture ships with the repo:
 
 ```
 data/sample.pcap
 ```
 
-It contains **99 packets** with TCP/UDP/ICMP traffic, a simulated port scan (`10.0.0.99`), and a high-bandwidth talker (`192.168.1.77`).
+**99 packets** of TCP/UDP/ICMP traffic, including a simulated port scan (`10.0.0.99`) and a high-bandwidth talker (`192.168.1.77`) — enough to trigger every alert rule out of the box.
 
 ```bash
 # CLI demo
@@ -128,56 +150,77 @@ python main.py --pcap data/sample.pcap
 streamlit run dashboard.py
 ```
 
+---
+
+## 🚨 Alert Rules
 
 | Rule | Default Threshold | Description |
 |------|-------------------|-------------|
-| High Bandwidth | 50,000 bytes | Single device exceeds byte limit |
-| DDoS Suspected | 100 packets/hour | Source floods traffic in one hour |
-| Port Scan | 10 unique ports | Source contacts many destination ports |
+| 📶 **High Bandwidth** | 50,000 bytes | Single device exceeds byte limit |
+| 🌊 **DDoS Suspected** | 100 packets/hour | Source floods traffic in one hour |
+| 🔍 **Port Scan** | 10 unique ports | Source contacts many destination ports |
 
 Thresholds are configurable in the dashboard sidebar or via CLI flags.
 
-## Dashboard Screenshots
+---
 
-Overview with KPIs, protocol distribution, and top talkers:
+## 📊 Dashboard
+
+<div align="center">
+
+**Overview — KPIs, protocol distribution, and top talkers**
 
 ![CypherSniff dashboard overview](assets/demo1.png)
 
-Hourly traffic, top destinations, and alert log:
+**Traffic trends — hourly volume, top destinations, and the alert log**
 
 ![CypherSniff alerts and traffic trends](assets/demo2.png)
 
-The dashboard provides:
+</div>
 
-- **KPI metrics** — packets, traffic volume, top protocol/talker
-- **Protocol pie chart** — TCP / UDP / ICMP breakdown
-- **Top talkers bar chart** — bandwidth by source IP
-- **Hourly traffic line chart** — bytes over time of day
-- **Destination table** — most contacted IPs
-- **Alert log** — real-time intrusion warnings
+The dashboard gives you:
 
-## Tech Stack
+- 📈 **KPI metrics** — packets, traffic volume, top protocol/talker
+- 🥧 **Protocol pie chart** — TCP / UDP / ICMP breakdown
+- 📊 **Top talkers bar chart** — bandwidth by source IP
+- 📉 **Hourly traffic line chart** — bytes over time of day
+- 🌐 **Destination table** — most contacted IPs
+- 🚨 **Alert log** — real-time intrusion warnings
+
+---
+
+## 🛠️ Tech Stack
 
 | Component | Technology |
 |-----------|------------|
-| Packet capture | [Scapy](https://scapy.net/) |
-| Dashboard | [Streamlit](https://streamlit.io/) |
-| Charts | [Plotly](https://plotly.com/python/) |
-| Data | [Pandas](https://pandas.pydata.org/) |
-| Tests | [pytest](https://pytest.org/) |
+| 📡 Packet capture | [Scapy](https://scapy.net/) |
+| 🖥️ Dashboard | [Streamlit](https://streamlit.io/) |
+| 📊 Charts | [Plotly](https://plotly.com/python/) |
+| 🗂️ Data | [Pandas](https://pandas.pydata.org/) |
+| ✅ Tests | [pytest](https://pytest.org/) |
 
-## Ethical Use
+---
+
+## ⚖️ Ethical Use
 
 This tool is intended for **learning and authorized security testing only**.
 
-- Do not capture traffic on networks you do not own or manage.
-- PCAP files may contain sensitive data — handle responsibly.
-- Alert rules are heuristic and will produce false positives in real environments.
+- 🚫 Do not capture traffic on networks you do not own or manage.
+- 🔒 PCAP files may contain sensitive data — handle responsibly.
+- ⚠️ Alert rules are heuristic and will produce false positives in real environments.
 
-## License
+---
+
+## 📄 License
 
 [MIT](LICENSE)
 
-## Author
+## 👤 Author
 
-Built as a cybersecurity portfolio project demonstrating network analysis, IDS concepts, and interactive data visualization.
+Built as a cybersecurity and data analysis portfolio project demonstrating network analysis, IDS concepts, and interactive data visualization.
+
+<div align="center">
+
+⭐ **If CypherSniff helped you learn IDS concepts, consider starring the repo.**
+
+</div>
